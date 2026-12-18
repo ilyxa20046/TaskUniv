@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.taskuniv.ui.MainController" styleClass="app-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="top-bar">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="Задачи" styleClass="screen-title" />
+                <Label text="Личный план на каждый день" styleClass="screen-subtitle" />
+            </VBox>
+            <Button text="＋ Новая задача" onAction="#onAddTask" styleClass="primary-button" />
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="task-tabs">
+            <tabs>
+                <Tab text="Текущие">
+                    <content>
+                        <TableView fx:id="allTasksTable" styleClass="task-table">
+                            <columns>
+                                <TableColumn fx:id="allDescriptionColumn" text="Описание" prefWidth="430" sortable="false" />
+                                <TableColumn fx:id="allDueColumn" text="Срок" prefWidth="165" sortable="false" />
+                                <TableColumn fx:id="allPriorityColumn" text="Приоритет" prefWidth="115" sortable="false" />
+                                <TableColumn fx:id="allActionsColumn" text="" prefWidth="132" minWidth="132" maxWidth="132" sortable="false" />
+                            </columns>
+                            <placeholder><Label text="Задач нет" styleClass="empty-state" /></placeholder>
+                        </TableView>
+                    </content>
+                </Tab>
+                <Tab text="Просроченные">
+                    <content>
+                        <TableView fx:id="overdueTasksTable" styleClass="task-table">
+                            <columns>
+                                <TableColumn fx:id="overdueDescriptionColumn" text="Описание" prefWidth="430" sortable="false" />
+                                <TableColumn fx:id="overdueDueColumn" text="Срок" prefWidth="165" sortable="false" />
+                                <TableColumn fx:id="overduePriorityColumn" text="Приоритет" prefWidth="115" sortable="false" />
+                                <TableColumn fx:id="overdueActionsColumn" text="" prefWidth="132" minWidth="132" maxWidth="132" sortable="false" />
+                            </columns>
+                            <placeholder><Label text="Задач нет" styleClass="empty-state" /></placeholder>
+                        </TableView>
+                    </content>
+                </Tab>
+                <Tab text="Выполненные">
+                    <content>
+                        <TableView fx:id="completedTasksTable" styleClass="task-table">
+                            <columns>
+                                <TableColumn fx:id="completedDescriptionColumn" text="Описание" prefWidth="330" sortable="false" />
+                                <TableColumn fx:id="completedDueColumn" text="Срок" prefWidth="150" sortable="false" />
+                                <TableColumn fx:id="completedPriorityColumn" text="Приоритет" prefWidth="105" sortable="false" />
+                                <TableColumn fx:id="completedAtColumn" text="Выполнено" prefWidth="155" sortable="false" />
+                                <TableColumn fx:id="completedActionsColumn" text="" prefWidth="132" minWidth="132" maxWidth="132" sortable="false" />
+                            </columns>
+                            <placeholder><Label text="Задач нет" styleClass="empty-state" /></placeholder>
+                        </TableView>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <padding><Insets top="22" right="26" bottom="24" left="26" /></padding>
+</BorderPane>
